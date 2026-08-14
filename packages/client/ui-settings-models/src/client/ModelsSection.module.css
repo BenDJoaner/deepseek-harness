@@ -462,9 +462,30 @@
 
 .modelRow {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: 6px;
+}
+
+.oneMLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oneMLabel:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.oneMLabel input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
 }
 
 /* Square, label-free affordances: the row's own inputs carry the meaning, so

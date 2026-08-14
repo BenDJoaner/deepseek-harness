@@ -365,6 +365,15 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
               disabled={disabled}
               onChange={(event) => { patch(index, { name: event.target.value === '' ? undefined : event.target.value }) }}
             />
+            <label className={styles['oneMLabel']} title={t('oneMContextTooltip')}>
+              <input
+                type="checkbox"
+                checked={numberOf(model, 'contextWindow') === 1048576}
+                disabled={disabled}
+                onChange={(event) => { patch(index, { contextWindow: event.target.checked ? 1048576 : undefined }) }}
+              />
+              <span>{t('oneMContext')}</span>
+            </label>
             <button
               type="button"
               className={styles['iconButton']}

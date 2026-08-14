@@ -250,6 +250,7 @@
 }
 
 .settingsArea,
+.trashArea,
 .footerActions {
   flex: none;
   min-width: 0;
@@ -265,6 +266,7 @@
 }
 
 .collapsed .settingsArea,
+.collapsed .trashArea,
 .collapsed .footerActions {
   display: flex;
   justify-content: center;

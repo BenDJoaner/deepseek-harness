@@ -290,6 +290,19 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
     })
   }
 
+  const toggleAll = (): void => {
+    /* v8 ignore next -- the dialog only renders with candidates loaded */
+    if (candidates === undefined) return
+    // If all are already picked, uncheck all; otherwise check all.
+    const allIds = candidates.map(c => c.id)
+    const allPicked = allIds.every(id => picked.has(id))
+    if (allPicked) {
+      setPicked(new Set())
+    } else {
+      setPicked(new Set(allIds))
+    }
+  }
+
   // A route the adapter already describes answers without an endpoint; only a
   // draft with neither has nothing to ask about.
   const askable = probe.provider !== undefined || (probe.baseURL !== undefined && probe.baseURL.length > 0)
@@ -440,6 +453,11 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
         className={styles['fetchDialog'] as string}
         footer={(
           <>
+            <Button variant="outline" onClick={toggleAll}>
+              {candidates !== undefined && candidates.every(c => picked.has(c.id))
+                ? t('fetchDeselectAll')
+                : t('fetchSelectAll')}
+            </Button>
             <Button variant="outline" onClick={closePicker}>{t('cancel')}</Button>
             <Button variant="outline" onClick={adoptPicked}>{t('fetchAdopt')}</Button>
           </>

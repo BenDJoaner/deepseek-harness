@@ -447,7 +447,7 @@ export function ModelListEditor(props: ModelListEditorProps): ReactNode {
       <Modal
         open={candidates !== undefined}
         onClose={closePicker}
-        title={t('fetchTitle')}
+        title={`${t('fetchTitle')} (${candidates?.length ?? 0} ${t('fetchTotalCount')})`}
         closeLabel={t('close')}
         description={t('fetchDescription')}
         className={styles['fetchDialog'] as string}

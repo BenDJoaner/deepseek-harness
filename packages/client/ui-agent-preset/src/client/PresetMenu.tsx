@@ -12,6 +12,7 @@
 import { IconChevronDownOutline14, Menu } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { AgentPresetOption } from './settings-store.ts'
 import { presetDisplayText, type AgentPresetSettingsKey } from './locales.ts'
+import itemStyles from './AgentPresetSeat.module.css'
 
 /** What one surface passes to the shared picker. */
 export interface PresetMenuProps {
@@ -51,12 +52,19 @@ export function PresetMenu({
       open={open}
       onClose={() => { onOpenChange(false) }}
       items={options.map((option) => {
-        const name = presetDisplayText(option, t).name
+        const text = presetDisplayText(option, t)
         return {
           id: option.id,
           // All preset surfaces resolve copy the same way; the id is addressing,
           // not a label, except where no display name exists.
-          label: option.trust === 'user' ? `${name} · ${t('userTrust')}` : name,
+          label: (
+            <span className={itemStyles.item}>
+              <span className={itemStyles.itemName}>
+                {option.trust === 'user' ? `${text.name} · ${t('userTrust')}` : text.name}
+              </span>
+              <span className={itemStyles.itemDesc}>{text.description ?? t('noDescription')}</span>
+            </span>
+          ),
         }
       })}
       selectedId={selectedId}
